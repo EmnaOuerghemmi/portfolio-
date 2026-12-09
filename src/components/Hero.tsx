@@ -1,254 +1,180 @@
-import { Github, Linkedin, Mail, Download, MapPin, ArrowRight, Sparkles } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { Arrow, Circled, Reveal, Sparkle, Tape, Underline } from "./sketch";
 
-const ROLES = [
-  "Full-Stack Engineer",
-  "AI Integration Engineer",
-  "Freelance Developer",
-  "Multi-Agent Systems Builder",
+const STACK = [
+  "Angular",
+  "React",
+  "TypeScript",
+  "FastAPI",
+  "Spring Boot",
+  "Node.js",
+  "Python",
+  "LangChain",
+  "RAG",
+  "Ollama",
+  "Claude & Gemini",
+  "PostgreSQL · pgvector",
+  "Docker",
+  "GitHub Actions",
+];
+
+const SPEC = [
+  { k: "Rôle", v: "Ingénieure Full-Stack & IA" },
+  { k: "Formation", v: "ESPRIT · 2023 – 2026" },
+  { k: "Base", v: "Tunis, Tunisie" },
+];
+
+const SOCIALS = [
+  { href: "https://github.com/EmnaOuerghemmi", label: "GitHub" },
+  { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", label: "LinkedIn" },
+  { href: "mailto:emna.ouerghemmi@esprit.tn", label: "Email" },
 ];
 
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
-
-  useEffect(() => {
-    const current = ROLES[roleIndex];
-    if (typing) {
-      if (displayed.length < current.length) {
-        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
-        return () => clearTimeout(t);
-      } else {
-        const t = setTimeout(() => setTyping(false), 2000);
-        return () => clearTimeout(t);
-      }
-    } else {
-      if (displayed.length > 0) {
-        const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
-        return () => clearTimeout(t);
-      } else {
-        setRoleIndex((i) => (i + 1) % ROLES.length);
-        setTyping(true);
-      }
-    }
-  }, [displayed, typing, roleIndex]);
-
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Animated gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-[hsl(258_90%_66%_/_0.07)] blur-[100px] animate-blob" />
-        <div className="absolute bottom-[-15%] right-[-5%] w-[700px] h-[700px] rounded-full bg-[hsl(189_94%_53%_/_0.07)] blur-[120px] animate-blob" style={{ animationDelay: '-3s' }} />
-        <div className="absolute top-[40%] left-[40%] w-[400px] h-[400px] rounded-full bg-[hsl(239_90%_66%_/_0.05)] blur-[80px] animate-blob" style={{ animationDelay: '-6s' }} />
-      </div>
-
-      {/* Grid pattern */}
+    <section id="top" className="relative pt-24 md:pt-28 overflow-hidden">
       <div
-        className="absolute inset-0 opacity-[0.025]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(189 94% 53%) 1px, transparent 1px), linear-gradient(90deg, hsl(189 94% 53%) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
+        className="absolute inset-0 dot-grid pointer-events-none [mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)]"
+        aria-hidden="true"
       />
 
-      {/* Diagonal line accent */}
-      <div className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-[hsl(189_94%_53%_/_0.15)] to-transparent" style={{ right: '15%' }} />
-      <div className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-[hsl(258_90%_66%_/_0.1)] to-transparent" style={{ right: '30%' }} />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left — Content */}
-          <div className="text-center lg:text-left">
-            {/* Status badge */}
-            <div
-              className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full glass border border-[hsl(189_94%_53%_/_0.25)] mb-8 animate-fade-up"
-              style={{ animationDelay: '0.1s', opacity: 0 }}
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              <span className="text-sm font-medium text-muted-foreground">Ingénieure • Ouverte aux opportunités</span>
-              <Sparkles className="w-3.5 h-3.5 text-[hsl(189_94%_53%)]" />
-            </div>
-
-            {/* Name */}
-            <div className="animate-fade-up" style={{ animationDelay: '0.2s', opacity: 0 }}>
-              <p className="text-sm font-semibold tracking-[0.3em] uppercase text-[hsl(189_94%_53%)] mb-3">
-                Hello, je suis
+      <div className="container mx-auto px-5 md:px-8 relative">
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 items-center">
+          {/* Texte */}
+          <div className="lg:col-span-7 relative z-10">
+            <Reveal>
+              <p className="inline-flex items-end gap-1 font-hand text-[2rem] md:text-[2.4rem] leading-none text-pen -rotate-2 origin-left">
+                Bonjour, moi c'est Emna
+                <Arrow className="w-14 h-11 md:w-16 md:h-12 translate-y-6 rotate-[8deg]" delay={0.9} />
               </p>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-display leading-[1.05] mb-4">
-                <span className="block">Emna</span>
-                <span className="block text-gradient">Ouerghemmi</span>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <h1 className="mt-5 font-serif font-medium text-[clamp(3.1rem,8.4vw,6.9rem)] leading-[0.9] tracking-[-0.04em]">
+                Ingénieure
+                <br />
+                full-stack{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  <em className="text-pen">&amp; IA.</em>
+                  <Circled className="absolute -left-[16%] -top-[14%] w-[130%] h-[128%] text-pen" delay={0.75} />
+                </span>
               </h1>
-            </div>
+            </Reveal>
 
-            {/* Typewriter role */}
-            <div
-              className="flex items-center justify-center lg:justify-start gap-3 mb-6 animate-fade-up"
-              style={{ animationDelay: '0.3s', opacity: 0 }}
-            >
-              <div className="h-px w-8 bg-gradient-to-r from-transparent to-[hsl(189_94%_53%)]" />
-              <p className="text-lg md:text-xl font-semibold text-muted-foreground min-w-[280px]">
-                <span className="text-foreground">{displayed}</span>
-                <span className="inline-block w-0.5 h-5 bg-[hsl(189_94%_53%)] ml-0.5 animate-glow-pulse" />
+            <Reveal delay={0.26}>
+              <p className="mt-9 max-w-[36rem] text-lg md:text-xl leading-relaxed text-muted-foreground text-pretty">
+                Je construis des plateformes web <mark className="mark text-foreground">qui pensent</mark> — Angular,
+                React, FastAPI, LLMs — et je les mène de la première maquette jusqu'à la mise en production.
               </p>
-            </div>
+            </Reveal>
 
-            {/* Location */}
-            <div
-              className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground mb-6 text-sm animate-fade-up"
-              style={{ animationDelay: '0.35s', opacity: 0 }}
-            >
-              <MapPin className="w-4 h-4 text-[hsl(189_94%_53%)]" />
-              <span>Tunis, Tunisie</span>
-              <span className="text-border">•</span>
-              <span className="font-medium text-foreground">Ingénieure — ESPRIT</span>
-            </div>
-
-            {/* Tags */}
-            <div
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-10 animate-fade-up"
-              style={{ animationDelay: '0.4s', opacity: 0 }}
-            >
-              {["Full-Stack Dev", "AI/ML", "RAG & LLMs", "Multi-Agents"].map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold glass border border-[hsl(220_20%_22%)] text-muted-foreground hover:border-[hsl(189_94%_53%_/_0.4)] hover:text-[hsl(189_94%_70%)] transition-all duration-300"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* CTA Buttons */}
-            <div
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10 animate-fade-up"
-              style={{ animationDelay: '0.5s', opacity: 0 }}
-            >
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgb(139_92_246_/_0.45)]"
-                style={{ background: 'var(--gradient-contact)' }}
-              >
-                <span className="relative z-10 flex items-center gap-2 text-white">
-                  <Mail className="w-4 h-4" />
-                  Me contacter
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </a>
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border border-[hsl(220_20%_22%)] glass text-muted-foreground hover:border-[hsl(189_94%_53%_/_0.5)] hover:text-foreground hover:shadow-[0_0_30px_hsl(189_94%_53%_/_0.2)] transition-all duration-300"
-              >
-                Voir mes projets
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div
-              className="flex items-center justify-center lg:justify-start gap-3 animate-fade-up"
-              style={{ animationDelay: '0.6s', opacity: 0 }}
-            >
-              {[
-                { href: "https://github.com/EmnaOuerghemmi", icon: Github, label: "GitHub" },
-                { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", icon: Linkedin, label: "LinkedIn" },
-                { href: "mailto:emna.ouerghemmi@esprit.tn", icon: Mail, label: "Email" },
-              ].map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="p-3 rounded-xl glass border border-[hsl(220_20%_18%)] hover:border-[hsl(189_94%_53%_/_0.5)] hover:shadow-[0_0_20px_hsl(189_94%_53%_/_0.3)] hover:scale-110 hover:text-[hsl(189_94%_65%)] transition-all duration-300"
-                >
-                  <Icon className="w-5 h-5" />
+            <Reveal delay={0.34}>
+              <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4">
+                <a href="#projects" className="btn btn-ink group">
+                  Voir mes projets
+                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
                 </a>
-              ))}
-              <div className="w-px h-6 bg-border mx-1" />
-              <a
-                href="/CvEmna_Ouerghemmi1.pdf"
-                download="CV_Emna_Ouerghemmi.pdf"
-                className="group inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white hover:scale-105 hover:shadow-[0_0_20px_rgb(13_148_136_/_0.45)] transition-all duration-300"
-                style={{ background: "var(--cv-button)" }}
-              >
-                <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-                CV
-              </a>
-            </div>
+                <a href="/CV_Emna_Ouerghemmi.pdf" download="CV_Emna_Ouerghemmi.pdf" className="btn btn-teal">
+                  <ArrowDownToLine />
+                  Télécharger le CV
+                </a>
+                <a href="#contact" className="relative font-hand text-2xl text-foreground hover:text-pen transition-colors px-1">
+                  ou me contacter →
+                  <Underline className="absolute left-0 -bottom-1 w-full h-2.5 text-pen" delay={1.2} strokeWidth={2.2} />
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.42}>
+              <ul className="mt-12 flex flex-wrap gap-x-7 gap-y-3">
+                {SOCIALS.map(({ href, label }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="link-mono"
+                    >
+                      {label}
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
 
-          {/* Right — Profile */}
-          <div className="flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: '0.3s', opacity: 0 }}>
-            <div className="relative">
-              {/* Outer rotating rings */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div
-                  className="w-[420px] h-[420px] rounded-full border border-[hsl(189_94%_53%_/_0.15)] animate-spin-slow"
-                  style={{ animationDuration: '20s' }}
-                />
-              </div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div
-                  className="w-[360px] h-[360px] rounded-full border border-[hsl(258_90%_66%_/_0.1)] animate-spin-reverse"
-                />
-              </div>
-
-              {/* Glow blobs behind image */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-[hsl(189_94%_53%_/_0.15)] blur-[60px]" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[hsl(258_90%_66%_/_0.12)] blur-[50px]" style={{ transform: 'translate(-40%, -60%)' }} />
-
-              {/* Image container */}
-              <div className="relative z-10">
-                <div className="relative w-72 h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px]">
-                  {/* Gradient border ring */}
-                  <div className="absolute inset-[-3px] rounded-full p-[2px]" style={{ background: 'var(--gradient-border)' }}>
-                    <div className="w-full h-full rounded-full bg-background" />
-                  </div>
-                  <div className="absolute inset-0 rounded-full overflow-hidden border-2 border-background">
-                    <img
-                      src="/profile.png"
-                      alt="Emna Ouerghemmi"
-                      className="w-full h-full object-cover object-top"
-                    />
-                    <div className="absolute inset-0 rounded-full shadow-[inset_0_0_40px_hsl(220_30%_4%_/_0.5)]" />
-                  </div>
+          {/* Polaroïd + fiche technique */}
+          <div className="lg:col-span-5 relative">
+            <Reveal delay={0.2} className="relative mx-auto w-[78%] max-w-[360px] lg:w-full lg:max-w-[370px] lg:ml-auto lg:mr-6">
+              <figure className="polaroid relative rotate-[2.5deg] transition-transform duration-500 hover:rotate-[0.5deg]">
+                <Tape className="-top-3.5 left-1/2 -translate-x-1/2 -rotate-[4deg] z-10" />
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e3d6]">
+                  <img
+                    src="/profile.png"
+                    alt="Portrait d'Emna Ouerghemmi"
+                    className="w-full h-full object-cover object-top"
+                    fetchPriority="high"
+                  />
                 </div>
+                <figcaption className="font-hand text-[1.6rem] text-center pt-2.5 leading-none pb-1">Emna — Tunis, 2026</figcaption>
+              </figure>
+
+              {/* Post-it */}
+              <div className="sticky-note absolute -right-4 sm:-right-10 lg:-right-12 bottom-24 sm:bottom-auto sm:top-8 w-[140px] sm:w-[150px] px-4 pt-5 pb-4 rotate-[7deg] wobbly-sm">
+                <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[3deg] !w-16 !h-5" />
+                <p className="font-hand text-[1.45rem] leading-[1.05]">
+                  Disponible :
+                  <br />
+                  CDI & freelance ✓
+                </p>
               </div>
 
-              {/* Floating tech badges */}
-              {[
-                { label: "React", img: "https://techstack-generator.vercel.app/react-icon.svg", pos: "-top-6 -left-4", delay: "0s" },
-                { label: "Python", img: "https://techstack-generator.vercel.app/python-icon.svg", pos: "-bottom-2 -left-10", delay: "-2s" },
-                { label: "Java", img: "https://techstack-generator.vercel.app/java-icon.svg", pos: "top-1/2 -right-10", delay: "-4s" },
-              ].map(({ label, img, pos, delay }) => (
-                <div
-                  key={label}
-                  className={`absolute ${pos} z-20 flex items-center justify-center w-14 h-14 rounded-2xl glass border border-[hsl(220_20%_20%)] shadow-[0_0_20px_hsl(189_94%_53%_/_0.2)] animate-float hover:scale-110 transition-transform`}
-                  style={{ animationDelay: delay }}
-                >
-                  <img src={img} alt={label} className="w-8 h-8" />
+              <Sparkle className="absolute -left-10 top-4 w-9 h-9 text-pen hidden sm:block" delay={1.1} />
+            </Reveal>
+
+            {/* Fiche technique */}
+            <Reveal delay={0.38} className="relative mt-10 lg:mt-0 lg:absolute lg:-left-24 lg:-bottom-32 z-10">
+              <div className="sheet-ink wobbly-sm w-full max-w-[330px] mx-auto lg:mx-0 -rotate-2 px-5 pt-4 pb-5">
+                <div className="flex items-center justify-between border-b-2 border-foreground pb-2 mb-3">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em]">Fiche technique</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">N° 001</span>
                 </div>
-              ))}
-
-              {/* Stats badge */}
-              <div className="absolute -bottom-8 right-0 z-20 glass border border-[hsl(220_20%_20%)] rounded-2xl px-4 py-3 shadow-[0_0_30px_hsl(258_90%_66%_/_0.2)] animate-float" style={{ animationDelay: '-1s' }}>
-                <div className="text-xs text-muted-foreground mb-0.5">Projets IA</div>
-                <div className="text-2xl font-bold text-gradient font-display">7+</div>
+                <dl className="space-y-2 font-mono text-[12px]">
+                  {SPEC.map(({ k, v }) => (
+                    <div key={k} className="flex items-baseline gap-2">
+                      <dt className="text-muted-foreground shrink-0">{k}</dt>
+                      <span className="flex-1 border-b border-dotted border-foreground/40 -translate-y-[3px]" aria-hidden="true" />
+                      <dd className="text-right font-medium">{v}</dd>
+                    </div>
+                  ))}
+                  <div className="flex items-baseline gap-2">
+                    <dt className="text-muted-foreground shrink-0">Statut</dt>
+                    <span className="flex-1 border-b border-dotted border-foreground/40 -translate-y-[3px]" aria-hidden="true" />
+                    <dd className="flex items-center gap-2 font-medium">
+                      <span className="status-dot" aria-hidden="true" />
+                      Ouverte aux opportunités
+                    </dd>
+                  </div>
+                </dl>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-xs text-muted-foreground tracking-widest uppercase">Scroll</span>
-        <div className="w-5 h-9 rounded-full border border-muted-foreground/25 flex items-start justify-center p-1.5">
-          <div className="w-1 h-2.5 rounded-full bg-[hsl(189_94%_53%)] animate-glow-pulse" />
+      {/* Bandeau de technologies */}
+      <div className="relative mt-28 md:mt-36 -mx-6 -rotate-[1.6deg]">
+        <p className="sr-only">Technologies : {STACK.join(", ")}</p>
+        <div className="marquee bg-foreground text-background py-3.5 overflow-hidden" aria-hidden="true">
+          <div className="marquee-track">
+            {[...STACK, ...STACK].map((s, i) => (
+              <span key={i} className="flex items-center gap-7 pl-7 font-mono text-[13px] uppercase tracking-[0.18em] whitespace-nowrap">
+                {s}
+                <span className="text-marker text-base">✳</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

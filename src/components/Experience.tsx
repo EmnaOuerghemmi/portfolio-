@@ -1,152 +1,163 @@
-import { Briefcase, GraduationCap, BarChart3, Calendar, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal, SectionHeader } from "./sketch";
+
+const experiences = [
+  {
+    role: "Ingénieure Full-Stack & IA",
+    type: "Projet de fin d'études",
+    duration: "6 mois · 2026",
+    name: "PIQBIT",
+    project: "Plateforme de recrutement intelligente",
+    note: "750 tests ✓",
+    link: undefined as string | undefined,
+    points: [
+      "Conception et réalisation d'un ATS complet, de la publication de l'offre jusqu'à la signature électronique du contrat.",
+      "Module IA : détection de CV (TF-IDF + régression logistique, F1 0,94), scoring explicable et prédiction salariale par Gradient Boosting (R² 0,89).",
+      "Routage LLM respectueux des données personnelles : Ollama en local pour les données sensibles, Claude / Gemini pour le reste.",
+      "Industrialisation : 750 tests backend automatisés, CI GitHub Actions (Semgrep, Gitleaks, Lighthouse) et images Docker publiées sur GHCR.",
+    ],
+    tech: ["Angular", "FastAPI", "PostgreSQL / pgvector", "Redis", "Scikit-learn", "Docker"],
+  },
+  {
+    role: "Développeuse Full-Stack",
+    type: "Freelance",
+    duration: "6 mois · 2026",
+    name: "LesRangs",
+    project: "Recrutement hôtellerie-restauration (CHR)",
+    note: "en production !",
+    link: "https://lesrangs.com",
+    points: [
+      "Développement de bout en bout d'une plateforme de recrutement dédiée aux métiers du CHR, mise en production sur lesrangs.com.",
+      "Espaces candidat, établissement, agence et super-admin, avec missions ponctuelles, abonnement premium et vivier de talents.",
+      "Entretiens vidéo temps réel (LiveKit SFU avec repli WebRTC pair à pair), messagerie Socket.IO et agenda synchronisé avec Google Calendar.",
+      "Cartes et temps de trajet (Leaflet, Nominatim, OSRM), parsing de CV PDF/DOCX, imports Excel et déploiement continu via GitHub Actions.",
+    ],
+    tech: ["React", "Node.js / Express", "MySQL", "Socket.IO", "LiveKit", "Tailwind CSS"],
+  },
+  {
+    role: "Développeuse Full-Stack & IA",
+    type: "Freelance",
+    duration: "3 mois",
+    name: "Dashy",
+    project: "Plateforme d'analyse de données par IA",
+    note: "23+ agents IA",
+    link: undefined as string | undefined,
+    points: [
+      "Développement d'une plateforme qui transforme des fichiers CSV, Excel et JSON en dashboards interactifs, rapports et prévisions.",
+      "Orchestration de 23+ agents IA spécialisés : profilage et nettoyage des données, statistiques avancées, prévisions, insights et visualisations.",
+      "Architecture hybride Cloud (Gemini) ou On-Premise (Ollama) avec adaptateurs LLM interchangeables (Ollama, Azure OpenAI, API REST).",
+      "RAG augmenté avec connecteurs vectoriels interchangeables (ChromaDB, Pinecone, Weaviate) et chatbot conversationnel sur les données.",
+    ],
+    tech: ["Python", "Flask", "Angular", "Gemini", "Ollama", "ChromaDB", "Plotly", "Scikit-learn"],
+  },
+];
+
+/** Met en valeur (surligneur) les passages chiffrés d'une phrase */
+function emphasize(text: string, terms: string[]) {
+  const present = terms.filter((t) => text.includes(t));
+  if (present.length === 0) return text;
+  const escaped = present.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "g"));
+  return parts.map((part, i) =>
+    present.includes(part) ? (
+      <mark key={i} className="mark">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
+const HIGHLIGHTS = ["F1 0,94", "R² 0,89", "750 tests backend", "mise en production", "23+ agents IA"];
 
 const Experience = () => {
-  const experiences = [
-    {
-      icon: GraduationCap,
-      color: "var(--accent-cyan)",
-      role: "Ingénieure Full-Stack & IA",
-      type: "Projet de fin d'études",
-      duration: "6 mois · 2026",
-      project: "PIQBIT — Plateforme de recrutement intelligente",
-      link: undefined,
-      points: [
-        "Conception et réalisation d'un ATS complet, de la publication de l'offre jusqu'à la signature électronique du contrat.",
-        "Module IA : détection de CV (TF-IDF + régression logistique, F1 0,94), scoring explicable et prédiction salariale par Gradient Boosting (R² 0,89).",
-        "Routage LLM respectueux des données personnelles : Ollama en local pour les données sensibles, Claude / Gemini pour le reste.",
-        "Industrialisation : 750 tests backend automatisés, CI GitHub Actions (Semgrep, Gitleaks, Lighthouse) et images Docker publiées sur GHCR.",
-      ],
-      tech: ["Angular", "FastAPI", "PostgreSQL / pgvector", "Redis", "Scikit-learn", "Docker"],
-    },
-    {
-      icon: Briefcase,
-      color: "var(--accent-violet)",
-      role: "Développeuse Full-Stack",
-      type: "Freelance",
-      duration: "6 mois · 2026",
-      project: "LesRangs — Recrutement hôtellerie-restauration (CHR)",
-      link: "https://lesrangs.com",
-      points: [
-        "Développement de bout en bout d'une plateforme de recrutement dédiée aux métiers du CHR, mise en production sur lesrangs.com.",
-        "Espaces candidat, établissement, agence et super-admin, avec missions ponctuelles, abonnement premium et vivier de talents.",
-        "Entretiens vidéo temps réel (LiveKit SFU avec repli WebRTC pair à pair), messagerie Socket.IO et agenda synchronisé avec Google Calendar.",
-        "Cartes et temps de trajet (Leaflet, Nominatim, OSRM), parsing de CV PDF/DOCX, imports Excel et déploiement continu via GitHub Actions.",
-      ],
-      tech: ["React", "Node.js / Express", "MySQL", "Socket.IO", "LiveKit", "Tailwind CSS"],
-    },
-    {
-      icon: BarChart3,
-      color: "var(--accent-indigo)",
-      role: "Développeuse Full-Stack & IA",
-      type: "Freelance",
-      duration: "3 mois",
-      project: "Dashy — Plateforme d'analyse de données par IA",
-      link: undefined,
-      points: [
-        "Développement d'une plateforme qui transforme des fichiers CSV, Excel et JSON en dashboards interactifs, rapports et prévisions.",
-        "Orchestration de 23+ agents IA spécialisés : profilage et nettoyage des données, statistiques avancées, prévisions, insights et visualisations.",
-        "Architecture hybride Cloud (Gemini) ou On-Premise (Ollama) avec adaptateurs LLM interchangeables (Ollama, Azure OpenAI, API REST).",
-        "RAG augmenté avec connecteurs vectoriels interchangeables (ChromaDB, Pinecone, Weaviate) et chatbot conversationnel sur les données.",
-      ],
-      tech: ["Python", "Flask", "Angular", "Gemini", "Ollama", "ChromaDB", "Plotly", "Scikit-learn"],
-    },
-  ];
-
   return (
-    <section id="experience" className="py-28 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-0 w-[450px] h-[450px] rounded-full bg-[hsl(189_94%_53%_/_0.04)] blur-[100px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[hsl(258_90%_66%_/_0.04)] blur-[80px]" />
-      </div>
+    <section id="experience" className="relative kraft py-28 md:py-36">
+      {/* Bords déchirés */}
+      <svg className="absolute -top-[13px] inset-x-0 w-full h-[14px] text-secondary" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0 14 L0 8 L22 5 L41 9 L63 3 L88 8 L104 4 L131 10 L150 5 L177 7 L199 2 L224 8 L246 5 L270 9 L291 3 L318 7 L342 4 L361 9 L389 6 L410 2 L436 8 L458 5 L481 10 L503 4 L529 7 L552 3 L574 8 L600 5 L622 9 L645 4 L671 7 L693 2 L716 8 L741 6 L763 10 L786 4 L811 7 L833 3 L858 9 L880 5 L905 8 L927 3 L952 7 L975 4 L999 9 L1022 5 L1046 8 L1070 3 L1093 7 L1117 4 L1141 9 L1163 5 L1185 8 L1200 6 L1200 14 Z"
+        />
+      </svg>
+      <svg className="absolute -bottom-[13px] inset-x-0 w-full h-[14px] text-secondary rotate-180" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0 14 L0 7 L25 4 L47 9 L70 5 L96 8 L118 3 L141 7 L167 5 L190 10 L213 4 L238 8 L262 3 L285 7 L309 5 L333 9 L356 4 L380 8 L404 2 L427 7 L452 5 L475 9 L499 4 L522 8 L547 3 L570 7 L594 5 L618 10 L641 4 L666 8 L689 3 L713 7 L737 5 L760 9 L784 4 L808 8 L832 2 L855 7 L879 5 L903 9 L926 4 L951 8 L974 3 L998 7 L1022 5 L1045 9 L1069 4 L1094 8 L1117 3 L1141 7 L1166 5 L1200 8 L1200 14 Z"
+        />
+      </svg>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-xs font-semibold tracking-[0.35em] uppercase text-[hsl(189_94%_53%)] mb-4">Parcours</p>
-          <h2 className="text-4xl md:text-5xl font-bold font-display mb-5">
-            Expérience <span className="text-gradient">professionnelle</span>
-          </h2>
-          <div className="flex items-center justify-center gap-3">
-            <div className="h-px w-16 bg-gradient-to-r from-transparent to-[hsl(189_94%_53%)]" />
-            <p className="text-muted-foreground">Des plateformes full-stack & IA, de la conception à la livraison</p>
-            <div className="h-px w-16 bg-gradient-to-l from-transparent to-[hsl(258_90%_66%)]" />
-          </div>
-        </div>
+      <div className="container mx-auto px-5 md:px-8">
+        <SectionHeader
+          index="02"
+          kicker="Parcours"
+          title={
+            <>
+              Expérience
+              <br />
+              <em className="text-pen">professionnelle</em>
+            </>
+          }
+          note="des plateformes full-stack & IA, de la conception à la livraison"
+        />
 
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {experiences.map(({ icon: Icon, color, role, type, duration, project, link, points, tech }) => (
-            <div
-              key={project}
-              className="group relative p-7 rounded-2xl glass border border-[hsl(220_20%_16%)] hover:border-[hsl(189_94%_53%_/_0.35)] hover:shadow-[0_0_35px_hsl(189_94%_53%_/_0.12)] transition-all duration-400 overflow-hidden shine"
-            >
-              {/* Corner accent */}
-              <div
-                className="absolute top-0 right-0 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: `radial-gradient(circle at top right, color-mix(in srgb, ${color} 8%, transparent), transparent 70%)` }}
-              />
+        <ol className="relative">
+          {experiences.map((exp, i) => (
+            <li key={exp.name} className="group grid md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] gap-x-12">
+              {/* Marge : date, tampon, annotation */}
+              <Reveal className="md:text-right md:pt-9 pb-5 md:pb-0">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{exp.duration}</p>
+                <span className="stamp mt-4">{exp.type}</span>
+                <p className="font-hand text-[1.6rem] leading-none text-pen mt-5 -rotate-2 hidden md:block">{exp.note}</p>
+              </Reveal>
 
-              <div className="flex items-start gap-4 mb-5">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
-                  style={{ background: `color-mix(in srgb, ${color} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 20%, transparent)` }}
-                >
-                  <Icon className="w-5 h-5" style={{ color }} />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display font-bold text-lg leading-tight">{role}</h3>
-                  <div className="flex flex-wrap items-center gap-2 mt-2">
-                    <span
-                      className="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider"
-                      style={{ background: `color-mix(in srgb, ${color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 25%, transparent)`, color }}
-                    >
-                      {type}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {duration}
-                    </span>
-                  </div>
-                </div>
+              {/* Fil du temps + fiche */}
+              <div className="relative md:pl-12 pb-16 group-last:pb-0 md:border-l-2 md:border-dashed md:border-foreground/30">
+                <span
+                  className="hidden md:block absolute -left-[10px] top-10 w-[18px] h-[18px] rounded-full bg-secondary border-2 border-foreground"
+                  aria-hidden="true"
+                />
+                <Reveal delay={0.08}>
+                  <article className="sheet p-6 md:p-9 transition-transform duration-300 hover:-translate-y-1">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-pen">
+                      N°0{i + 1} — {exp.name}
+                    </p>
+                    <h3 className="font-serif text-[1.9rem] md:text-[2.3rem] leading-tight tracking-[-0.02em] mt-2">{exp.role}</h3>
+                    <p className="text-muted-foreground mt-1.5 text-lg">{exp.project}</p>
+
+                    <ul className="mt-7 space-y-3.5">
+                      {exp.points.map((p) => (
+                        <li key={p} className="flex gap-3.5 leading-relaxed">
+                          <span className="font-hand text-2xl leading-6 text-pen shrink-0 select-none" aria-hidden="true">
+                            →
+                          </span>
+                          <span>{emphasize(p, HIGHLIGHTS)}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-8 pt-6 border-t border-dashed border-foreground/20 flex flex-wrap items-center justify-between gap-4">
+                      <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+                        {exp.tech.map((t) => (
+                          <li key={t} className="chip">
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                      {exp.link && (
+                        <a href={exp.link} target="_blank" rel="noopener noreferrer" className="link-mono">
+                          {exp.link.replace("https://", "")}
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
               </div>
-
-              <p className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                {project}
-                {link && (
-                  <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visiter ${project}`}
-                    className="text-muted-foreground hover:text-[color:var(--accent-cyan)] transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </p>
-
-              <ul className="space-y-2.5 mb-6">
-                {points.map((point) => (
-                  <li key={point} className="text-xs text-muted-foreground leading-relaxed flex gap-2.5">
-                    <span className="w-1 h-1 rounded-full shrink-0 mt-1.5" style={{ background: color }} />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5">
-                {tech.map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-1 text-[10px] rounded-lg chip"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
