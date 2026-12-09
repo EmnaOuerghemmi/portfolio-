@@ -1,0 +1,32 @@
+---
+title: Dashy en détail
+anchor: "#experience"
+---
+
+# Dashy (AnalyseDashAI) en détail
+
+Source : code et documentation du projet (novembre 2025 – mars 2026).
+
+## Dashy : objectif et fonctionnement général
+Dashy (nom de code AnalyseDashAI) est une plateforme d'analyse de données pilotée par des agents IA. L'utilisateur importe des fichiers CSV, Excel ou JSON, ou connecte une URL / API, et la plateforme se charge du reste : chargement, profilage et nettoyage des données, détection du sujet et du contexte métier, statistiques, KPIs, visualisations, insights, prévisions et rapports, jusqu'à un dashboard interactif partageable. Une analyse complète prend moins de 2 minutes. Dashy fonctionne en mode Cloud (Gemini ou OpenAI) ou en mode On-Premise, avec un LLM local, pour les entreprises qui ne veulent pas envoyer leurs données dans le cloud. Emna l'a conçue et développée en full-stack et IA (backend Python, agents, frontend Angular).
+
+## Dashy : architecture et stack technique
+Backend Python Flask 3 avec PostgreSQL ; analyse de données avec Pandas, NumPy, SciPy, scikit-learn et Statsmodels ; graphiques Plotly. Frontend Angular 17 avec Plotly.js et Chart.js. IA : Gemini en mode Cloud et adaptateurs LLM interchangeables (Ollama, Azure OpenAI, API REST générique) en mode On-Premise. Authentification JWT avec connexion Google et GitHub (OAuth). Conteneurisation Docker et Docker Compose. Environ 170 tests automatisés pytest (adaptateurs LLM, connecteurs RAG, routes du plugin, tests de bout en bout avec Docker).
+
+## Dashy : les agents IA spécialisés et leur orchestration
+Dashy repose sur une vingtaine d'agents spécialisés coordonnés par un orchestrateur, chacun héritant d'une classe d'agent commune : chargement universel des données, profilage, nettoyage, détection du sujet, détection du contexte de chaque fichier, analyse des relations entre variables, analyse des relations entre fichiers, statistiques avancées, KPIs qualitatifs, génération d'insights, visualisations, prévisualisation du dashboard, analyse et génération de prévisions, prédiction par machine learning, agents RAG, chatbot conversationnel et génération de rapports. Un pont LLM permet à tous les agents de fonctionner aussi bien en mode Cloud qu'en mode On-Premise. Un orchestrateur batch traite N fichiers en parallèle avec suivi de progression en temps réel : un fichier qui échoue ne fait pas échouer les autres. Règle de conception : l'agent suggère, l'utilisateur décide.
+
+## Dashy : mode On-Premise et plugin avec LLM local
+Pour les clients soucieux de confidentialité, Dashy s'installe comme un plugin sur l'infrastructure du client : un paquet téléchargeable est généré par la plateforme, configuré par un simple fichier YAML (adaptateur LLM, modèle, base vectorielle). Le gestionnaire du plugin s'enregistre auprès de la plateforme cloud, reçoit les tâches, les exécute localement avec le LLM du client (par exemple Ollama avec un modèle open source) puis renvoie seulement les résultats. Les données brutes ne quittent donc pas l'entreprise. Adaptateurs LLM disponibles : Ollama, Azure OpenAI et une API REST générique, choisis par une fabrique (factory) ; un point de santé indique l'adaptateur actif.
+
+## Dashy : RAG multi-fournisseurs et contexte métier (CAG)
+Dashy peut se connecter à la base documentaire existante d'un client pour enrichir ses analyses avec le contexte métier. Le moteur RAG utilise des connecteurs interchangeables : ChromaDB, Qdrant, Pinecone, Weaviate ou l'API interne du client, et un service d'embeddings multi-fournisseurs (OpenAI, Cohere, Mistral, modèles HuggingFace locaux). Point critique documenté par Emna : le modèle d'embedding doit être le même que celui qui a servi à indexer les documents du client. L'agent RAG est tolérant aux pannes (il continue sans RAG si la connexion échoue au bout de 5 secondes), limite la taille du contexte et cite les documents utilisés. Dashy maintient aussi un contexte par dashboard (Context-Augmented Generation, CAG) : résumé du jeu de données, KPIs détectés, signification des acronymes, modifications de l'utilisateur et historique, versionné et réutilisé par les agents.
+
+## Dashy : visualisations et dashboards de style BI
+L'agent de visualisation produit des graphiques de style Power BI grâce à une couche sémantique détectée automatiquement (mesures, dimensions, dates, colonnes binaires, identifiants). Les colonnes identifiants (plus de 90 % de valeurs uniques) sont exclues, des règles BI déterministes s'appliquent avant les recommandations de l'IA, les catégories trop nombreuses sont regroupées en Top N + « Autres », et les valeurs sont formatées de façon professionnelle (1,2 M, 45 K, variations en %, sparklines). L'utilisateur prévisualise le dashboard, le construit et le configure, crée et modifie ses KPIs (calculateur, modèles de KPI), compare plusieurs fichiers dans un dashboard d'analyse croisée et partage ses dashboards. Une zone de préparation (staging) lui permet de voir et corriger les données avant l'analyse finale.
+
+## Dashy : prévisions et machine learning automatisé
+L'utilisateur demande une prévision en langage naturel : un agent analyse la demande et prépare les données, un second génère la prévision (régression linéaire, lissage exponentiel). L'agent de prédiction entraîne automatiquement un modèle de machine learning (par exemple Random Forest) avec des corrections méthodologiques explicites : détection du type de problème (classification ou régression) sur les données brutes, encodage après la séparation entraînement / test pour éviter la fuite de données (data leakage), suppression automatique des colonnes identifiants, et métriques adaptées (R², MAE, RMSE en régression plutôt qu'une « accuracy »).
+
+## Dashy : chatbot sur les données, rapports et optimisation des coûts
+Un chatbot conversationnel répond aux questions sur les jeux de données, sait lire et expliquer les graphiques Plotly et peut exécuter des actions de nettoyage des données à la demande. L'agent de rapports génère des rapports complets (sections dynamiques, alertes intelligentes) exportables en plusieurs formats, dont le PDF. Un optimiseur de tokens réduit le coût des appels LLM (compression des prompts, cache des résultats coûteux, réutilisation des contextes similaires, estimation et suivi des tokens). Côté produit, Dashy propose un mode d'essai limité (1 projet, 3 fichiers, 1 connexion API, 100 crédits offerts), des crédits d'analyse et un plan Premium, ainsi qu'un espace d'administration avec statistiques d'usage.

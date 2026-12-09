@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets locaux (clés API)
+.env
+.env.*
+!.env.example

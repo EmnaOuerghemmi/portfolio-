@@ -1,174 +1,166 @@
-import { Mail, MapPin, Phone, Linkedin, Github, Send, Calendar, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { Mail, MapPin, Phone, Calendar, Send, ArrowUpRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { openAssistant } from "@/lib/assistant";
+import { Arrow, Monogram, Reveal, SectionHeader, Tape } from "./sketch";
+
+const EMAIL = "emna.ouerghemmi@esprit.tn";
+
+const details = [
+  { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Phone, label: "Téléphone", value: "+216 51 865 355", href: "tel:+21651865355" },
+  { icon: MapPin, label: "Localisation", value: "Tunis, Tunisie", href: undefined },
+  { icon: Calendar, label: "Disponibilité", value: "Ouverte aux opportunités", href: undefined },
+];
+
+const socials = [
+  { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", label: "LinkedIn" },
+  { href: "https://github.com/EmnaOuerghemmi", label: "GitHub" },
+];
 
 const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [focused, setFocused] = useState<string | null>(null);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const update = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Contact Portfolio - ${formData.name}`);
-    const body = encodeURIComponent(`Nom: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    window.location.href = `mailto:emna.ouerghemmi@esprit.tn?subject=${subject}&body=${body}`;
+    const subject = encodeURIComponent(`Contact Portfolio - ${form.name}`);
+    const body = encodeURIComponent(`Nom: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     toast({
       title: "Redirection vers votre client email",
       description: "Envoyez le message depuis votre application email.",
     });
   };
 
-  const contactItems = [
-    { icon: Mail, color: "hsl(189 94% 53%)", label: "Email", value: "emna.ouerghemmi@esprit.tn", href: "mailto:emna.ouerghemmi@esprit.tn" },
-    { icon: Phone, color: "hsl(258 90% 66%)", label: "Téléphone", value: "+216 51 865 355", href: "tel:+21651865355" },
-    { icon: MapPin, color: "hsl(239 90% 66%)", label: "Localisation", value: "Tunis, Tunisie", href: undefined },
-    { icon: Calendar, color: "hsl(189 94% 53%)", label: "Disponibilité", value: "Ouverte aux opportunités", href: undefined },
-  ];
-
-  const inputClass = (name: string) =>
-    `w-full px-4 py-3.5 rounded-xl text-sm bg-input border transition-all duration-300 outline-none ${
-      focused === name
-        ? "border-[hsl(189_94%_53%_/_0.6)] shadow-[0_0_0_3px_hsl(189_94%_53%_/_0.1)]"
-        : "border-border hover:border-[hsl(var(--muted-foreground)_/_0.4)]"
-    } placeholder:text-muted-foreground/40`;
-
   return (
-    <section id="contact" className="py-28 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[hsl(258_90%_66%_/_0.04)] blur-[100px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[hsl(189_94%_53%_/_0.04)] blur-[80px]" />
-      </div>
+    <section id="contact" className="relative py-28 md:py-36 overflow-hidden">
+      <div className="absolute inset-0 dot-grid opacity-70 pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]" aria-hidden="true" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-xs font-semibold tracking-[0.35em] uppercase text-[hsl(189_94%_53%)] mb-4">Collaboration</p>
-          <h2 className="text-4xl md:text-5xl font-bold font-display mb-5">
-            Me <span className="text-gradient">Contacter</span>
-          </h2>
-          <div className="flex items-center justify-center gap-3">
-            <div className="h-px w-16 bg-gradient-to-r from-transparent to-[hsl(189_94%_53%)]" />
-            <p className="text-muted-foreground text-sm">Un projet, un poste ou une mission freelance ? Discutons-en</p>
-            <div className="h-px w-16 bg-gradient-to-l from-transparent to-[hsl(258_90%_66%)]" />
-          </div>
-        </div>
+      <div className="container mx-auto px-5 md:px-8 relative">
+        <SectionHeader
+          index="04"
+          kicker="Contact"
+          title={
+            <>
+              Un projet, un poste,
+              <br />
+              <em className="text-pen">une mission ?</em>
+            </>
+          }
+          note="Discutons-en !"
+        />
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-8">
-          {/* Left — Info */}
-          <div className="md:col-span-2 space-y-4">
-            {contactItems.map(({ icon: Icon, color, label, value, href }) => (
-              <div
-                key={label}
-                className="group flex items-center gap-4 p-4 rounded-xl glass border border-[hsl(220_20%_16%)] hover:border-[hsl(189_94%_53%_/_0.3)] transition-all duration-300"
-              >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all group-hover:scale-110"
-                  style={{ background: `${color}14`, border: `1px solid ${color}28` }}
-                >
-                  <Icon className="w-4 h-4" style={{ color }} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-0.5">{label}</p>
-                  {href ? (
-                    <a href={href} className="text-sm font-medium hover:text-[hsl(189_94%_65%)] transition-colors truncate block">{value}</a>
-                  ) : (
-                    <p className="text-sm font-medium">{value}</p>
-                  )}
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-14 items-start">
+          {/* Carte de visite */}
+          <Reveal className="lg:col-span-5">
+            <div className="relative sheet-ink -rotate-[1.8deg] p-7 md:p-8 max-w-[440px]">
+              <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[2deg]" />
+              <div className="flex items-center gap-4">
+                <Monogram className="w-14 h-14 [&>span]:text-2xl" />
+                <div>
+                  <p className="font-serif text-2xl leading-tight tracking-tight">Emna Ouerghemmi</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mt-1">Ingénieure Full-Stack & IA</p>
                 </div>
               </div>
-            ))}
 
-            {/* Social */}
-            <div className="flex gap-3 pt-2">
-              {[
-                { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", icon: Linkedin, label: "LinkedIn", color: "hsl(189 94% 53%)" },
-                { href: "https://github.com/EmnaOuerghemmi", icon: Github, label: "GitHub", color: "hsl(258 90% 66%)" },
-              ].map(({ href, icon: Icon, label, color }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl glass border border-[hsl(220_20%_16%)] hover:border-[hsl(189_94%_53%_/_0.4)] hover:shadow-[0_0_20px_hsl(189_94%_53%_/_0.2)] transition-all duration-300 text-sm font-medium text-muted-foreground hover:text-foreground group"
-                >
-                  <Icon className="w-4 h-4 transition-colors group-hover:text-[hsl(189_94%_65%)]" style={{ color }} />
-                  {label}
-                </a>
-              ))}
-            </div>
+              <dl className="mt-7 pt-6 border-t-2 border-dashed border-foreground/25 space-y-4">
+                {details.map(({ icon: Icon, label, value, href }) => (
+                  <div key={label} className="flex items-start gap-3.5">
+                    <Icon className="w-[18px] h-[18px] mt-0.5 text-pen shrink-0" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</dt>
+                      <dd className="mt-0.5 font-medium break-words">
+                        {href ? (
+                          <a href={href} className="hover:text-pen transition-colors">
+                            {value}
+                          </a>
+                        ) : label === "Disponibilité" ? (
+                          <span className="inline-flex items-center gap-2">
+                            <span className="status-dot" aria-hidden="true" />
+                            {value}
+                          </span>
+                        ) : (
+                          value
+                        )}
+                      </dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
 
-            {/* CTA card */}
-            <div className="p-5 rounded-2xl border border-[hsl(189_94%_53%_/_0.2)] relative overflow-hidden"
-              style={{ background: "hsl(189 94% 53% / 0.05)" }}>
-              <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-[hsl(189_94%_53%_/_0.08)] blur-2xl pointer-events-none" />
-              <p className="font-display font-semibold text-sm mb-2 text-highlight">
-                🎯 Ouverte aux opportunités
-              </p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Ingénieure Full-Stack & IA, ouverte aux postes comme aux missions freelance. Passionnée par l'IA collaborative, les architectures RAG et les systèmes multi-agents.
-              </p>
-            </div>
-          </div>
-
-          {/* Right — Form */}
-          <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="name" className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Nom</label>
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  onFocus={() => setFocused("name")}
-                  onBlur={() => setFocused(null)}
-                  required
-                  className={inputClass("name")}
-                  placeholder="Votre nom"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  onFocus={() => setFocused("email")}
-                  onBlur={() => setFocused(null)}
-                  required
-                  className={inputClass("email")}
-                  placeholder="votre@email.com"
-                />
+              <div className="mt-7 flex gap-6">
+                {socials.map(({ href, label }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="link-mono">
+                    {label}
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                ))}
               </div>
             </div>
 
-            <div>
-              <label htmlFor="message" className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Message</label>
-              <textarea
-                id="message"
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                onFocus={() => setFocused("message")}
-                onBlur={() => setFocused(null)}
-                required
-                rows={7}
-                className={`${inputClass("message")} resize-none`}
-                placeholder="Décrivez votre projet, votre opportunité ou votre question..."
-              />
+            <div className="mt-12 max-w-[440px] pl-1">
+              <p className="font-hand text-[1.7rem] leading-tight text-pen -rotate-1">Ouverte aux opportunités !</p>
+              <p className="mt-3 text-muted-foreground leading-relaxed">
+                Ingénieure Full-Stack & IA, ouverte aux postes comme aux missions freelance. Passionnée par l'IA collaborative, les
+                architectures RAG et les systèmes multi-agents.
+              </p>
+              <button type="button" onClick={openAssistant} className="link-ink mt-6 text-[15px] text-left">
+                Une question rapide ? Posez-la à mon assistant IA →
+              </button>
             </div>
+          </Reveal>
 
-            <button
-              type="submit"
-              className="group w-full flex items-center justify-center gap-3 py-4 rounded-xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_hsl(189_94%_53%_/_0.4)]"
-              style={{ background: "var(--gradient-cta)" }}
-            >
-              <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              Envoyer le message
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </form>
+          {/* Lettre */}
+          <Reveal delay={0.12} className="lg:col-span-7 relative">
+            <Arrow className="hidden lg:block absolute -left-20 top-16 w-20 h-14 text-pen -scale-x-100 rotate-[160deg]" delay={0.8} />
+            <form onSubmit={handleSubmit} className="relative sheet rotate-[0.6deg] px-6 md:px-12 pt-10 pb-10">
+              <Tape className="-top-3 right-12 rotate-[4deg]" />
+              <p className="font-hand text-[2.2rem] leading-none">Bonjour Emna,</p>
+
+              <div className="mt-9 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+                <div>
+                  <label htmlFor="name" className="kicker">
+                    Nom
+                  </label>
+                  <input id="name" name="name" type="text" required autoComplete="name" value={form.name} onChange={update("name")} className="field" placeholder="Votre nom" />
+                </div>
+                <div>
+                  <label htmlFor="email" className="kicker">
+                    Email
+                  </label>
+                  <input id="email" name="email" type="email" required autoComplete="email" value={form.email} onChange={update("email")} className="field" placeholder="votre@email.com" />
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <label htmlFor="message" className="kicker">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  value={form.message}
+                  onChange={update("message")}
+                  className="field field-lined mt-1"
+                  placeholder="Décrivez votre projet, votre opportunité ou votre question..."
+                />
+              </div>
+
+              <div className="mt-9 flex flex-wrap items-center justify-between gap-5">
+                <p className="font-hand text-2xl text-muted-foreground">— à très vite !</p>
+                <button type="submit" className="btn btn-ink group">
+                  Envoyer le message
+                  <Send className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
+            </form>
+          </Reveal>
         </div>
       </div>
     </section>

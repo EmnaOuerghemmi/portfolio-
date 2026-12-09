@@ -1,63 +1,58 @@
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { Underline } from "./sketch";
+
+const links = [
+  { href: "https://github.com/EmnaOuerghemmi", label: "GitHub" },
+  { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", label: "LinkedIn" },
+  { href: "mailto:emna.ouerghemmi@esprit.tn", label: "Email" },
+];
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-[hsl(220_20%_12%)] overflow-hidden">
-      {/* Subtle top glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px"
-        style={{ background: "linear-gradient(90deg, transparent, hsl(189 94% 53% / 0.4), transparent)" }} />
+    <footer className="relative border-t-2 border-foreground">
+      <div className="container mx-auto px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-12 items-end">
+        <div className="md:col-span-7">
+          <p className="font-serif font-medium text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02] tracking-[-0.03em]">
+            Merci pour
+            <br />
+            votre <em className="text-pen">visite.</em>
+          </p>
+          <p className="relative inline-block mt-6 font-hand text-[3.2rem] leading-none text-pen -rotate-3">
+            Emna O.
+            <Underline className="absolute -bottom-2 left-0 w-full h-3" strokeWidth={2} delay={0.4} />
+          </p>
+        </div>
 
-      <div className="container mx-auto px-6 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Brand */}
-          <div className="text-center md:text-left">
-            <span className="text-lg font-display font-bold text-gradient">Emna Ouerghemmi</span>
-            <p className="text-xs text-muted-foreground mt-1.5">
-              © {currentYear} • Full-Stack Developer & AI Engineer
-            </p>
-          </div>
-
-          {/* Built with */}
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span>Built with</span>
-            <div className="flex items-center gap-1.5">
-              {["React", "TypeScript", "Tailwind"].map((t) => (
-                <span key={t} className="px-2 py-0.5 rounded glass border border-[hsl(220_20%_18%)] text-[10px] font-medium">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Social + Back to top */}
-          <div className="flex items-center gap-3">
-            {[
-              { href: "https://github.com/EmnaOuerghemmi", icon: Github, label: "GitHub" },
-              { href: "https://linkedin.com/in/ouerghemmi-emna-10a468217", icon: Linkedin, label: "LinkedIn" },
-              { href: "mailto:emna.ouerghemmi@esprit.tn", icon: Mail, label: "Email" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="p-2.5 rounded-xl glass border border-[hsl(220_20%_16%)] hover:border-[hsl(189_94%_53%_/_0.45)] hover:text-[hsl(189_94%_65%)] hover:shadow-[0_0_15px_hsl(189_94%_53%_/_0.25)] transition-all duration-300"
-              >
-                <Icon className="w-4 h-4" />
-              </a>
+        <div className="md:col-span-5 md:text-right">
+          <ul className="flex flex-wrap md:justify-end gap-x-6 gap-y-3">
+            {links.map(({ href, label }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="link-mono"
+                >
+                  {label}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
             ))}
-            <div className="w-px h-5 bg-[hsl(220_20%_18%)] mx-1" />
-            <a
-              href="#"
-              aria-label="Back to top"
-              className="p-2.5 rounded-xl glass border border-[hsl(220_20%_16%)] hover:border-[hsl(258_90%_66%_/_0.45)] hover:text-[hsl(258_90%_72%)] hover:shadow-[0_0_15px_hsl(258_90%_66%_/_0.25)] transition-all duration-300"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </a>
-          </div>
+          </ul>
+          <a href="#top" className="btn btn-paper btn-sm mt-8">
+            <ArrowUp />
+            Retour en haut
+          </a>
+        </div>
+      </div>
+
+      <div className="border-t border-dashed border-foreground/25">
+        <div className="container mx-auto px-5 md:px-8 py-5 flex flex-col md:flex-row gap-2 md:items-center md:justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span>© {year} Emna Ouerghemmi</span>
+          <span>Conçu & codé à la main — Tunis</span>
+          <span>React · TypeScript · Tailwind</span>
         </div>
       </div>
     </footer>
