@@ -6,7 +6,28 @@ anchor: "#projects"
 # Projets d'Emna
 
 ## Vue d'ensemble des projets
-Le portfolio met en avant trois réalisations principales : PIQBIT (projet de fin d'études, plateforme de recrutement augmentée par l'IA), Les Rangs (plateforme de recrutement CHR en production, réalisée en freelance) et Dashy / AnalyseDashAI (analyse de données par plus de 20 agents IA). Ces trois projets sont détaillés dans la partie Expérience. Les autres projets : Smart Notes AI, un assistant intelligent (chatbot RAG multimodal), un système de triage hospitalier intelligent, une plateforme e-commerce / de gestion commerciale, une plateforme Smart City en microservices et une application web Laravel. Plus de 7 projets intègrent de l'IA.
+Le portfolio met en avant cinq réalisations principales : PIQBIT (projet de fin d'études, plateforme de recrutement augmentée par l'IA), Les Rangs (plateforme de recrutement CHR en production, réalisée en freelance), Velox (application mobile de livraison et de taxi à Bizerte, en équipe), DaliStore (site e-commerce de montres et accessoires) et Dashy / AnalyseDashAI (analyse de données par plus de 20 agents IA). PIQBIT, Les Rangs et Dashy sont détaillés dans la partie Expérience. Les autres projets : Smart Notes AI, un assistant intelligent (chatbot RAG multimodal), un système de triage hospitalier intelligent, une plateforme e-commerce / de gestion commerciale, une plateforme Smart City en microservices et une application web Laravel. Plus de 7 projets intègrent de l'IA.
+
+## Velox — Super-app de livraison et module Velox Taxi (depuis novembre 2026)
+Projet d'équipe. Velox est une application Flutter (Android, iOS, web) de livraison à Bizerte : restaurants, courses, factures, pressing, colis et marché frais. La partie livraison a été développée principalement par une autre développeuse ; Emna a conçu et intégré Velox Taxi, le module de transport de personnes, ainsi que la mise à jour obligatoire de l'application et les messages hors connexion.
+- Velox Taxi côté client : commande immédiate ou programmée, prix fixe calculé par le serveur, suivi du chauffeur sur la carte, historique, notation et bouton SOS.
+- Velox Taxi côté chauffeur : inscription, validation des documents, propositions automatiques de courses, courses enchaînées, gains et portefeuille.
+- Attribution automatique au chauffeur libre le plus proche, avec élargissement du rayon de recherche.
+- Back-office web de Velox Taxi : courses, carte en temps réel, chauffeurs, clients, paiements, tarification, promotions et réclamations, avec quatre rôles d'administration.
+- Sécurité : règles métier côté serveur, Row Level Security PostgreSQL et fonctions Edge.
+État : la livraison est en ligne sur https://veloxlivraison.com ; le module taxi est en préparation de lancement.
+Technologies : Flutter, Dart, Supabase, PostgreSQL, Google Maps, Firebase Cloud Messaging. Le code n'est pas public.
+
+## DaliStore — Site e-commerce de montres et accessoires (décembre 2026)
+Boutique en ligne pour la Tunisie, aussi appelée CousinStore ou DaliMontre, réalisée seule par Emna de bout en bout : cahier des charges, architecture, développement, tests et mise en ligne. Elle vend des montres, bijoux, lunettes et accessoires de maroquinerie pour femme et homme.
+- Boutique : catalogue avec filtres et variantes, recherche, panier, commande avec ou sans compte, paiement à la livraison, suivi de commande, favoris, avis et espace communauté.
+- Back-office : tableau de bord, produits, stock, commandes, clients, avis, modération et paramètres.
+- Fiabilité : prix recalculés par l'API, stock retiré dans une transaction, pas de double commande en cas de double clic.
+- Sécurité : Argon2id, JWT avec renouvellement dans des cookies HttpOnly, limitation de débit.
+- Tests unitaires et d'intégration (Jest) et parcours de bout en bout (Playwright).
+État : en ligne en version de démonstration sur https://dali-montre.vercel.app
+Technologies : Next.js, React, TypeScript, Tailwind CSS, Zustand, NestJS, Prisma, PostgreSQL (Neon), Cloudinary, Docker.
+Code : github.com/EmnaOuerghemmi/DaliMontre
 
 ## Smart Notes AI — Reconnaissance multimodale de notes (mai 2026)
 Projet personnel.
