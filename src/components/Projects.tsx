@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Globe, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Globe, Smartphone, X } from "lucide-react";
 import { Check, Reveal, SectionHeader, Tape } from "./sketch";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,8 @@ interface Project {
   image: string;
   github: string;
   demo?: string;
+  /** Fiches de l'application sur les stores. */
+  stores?: { label: string; url: string }[];
   features: string[];
   screenshots: string[];
   badge?: string;
@@ -51,16 +53,20 @@ const projects: Project[] = [
   {
     id: "velox",
     title: "Velox",
-    description: "Super-app de livraison et de transport à Bizerte : restaurants, courses, colis, pressing, et le module Velox Taxi que j'ai conçu et intégré, de l'app client au back-office.",
-    longDescription: "Velox est une application Flutter (Android, iOS et web) de livraison à Bizerte, développée en équipe. J'y ai conçu et intégré Velox Taxi, le module de transport de personnes : commande immédiate ou programmée avec un prix fixe calculé par le serveur, attribution automatique au chauffeur libre le plus proche, suivi sur la carte, courses enchaînées, notifications push, notation et bouton SOS. L'espace chauffeur couvre l'inscription, la validation des documents, les gains et le portefeuille. Un back-office web permet de piloter les courses, la carte en temps réel, les chauffeurs, les paiements, la tarification et les réclamations, avec quatre rôles d'administration. Les règles métier sont appliquées côté serveur (PostgreSQL avec RLS et fonctions Edge Supabase). J'ai aussi ajouté la mise à jour obligatoire de l'application et les messages hors connexion. La livraison est en ligne ; le module taxi est en préparation de lancement. Les captures du back-office utilisent des données fictives.",
+    description: "Application mobile de livraison et de taxi en production à Bizerte. J'ai rejoint l'équipe Velox et créé le service Velox Taxi : app client, espace chauffeur et dashboard web et mobile.",
+    longDescription: "Velox est une application de services du quotidien à Bizerte (restaurants, courses, colis, pressing, factures), en production sur Android, iOS et le web. J'ai travaillé avec l'équipe Velox et j'y ai ajouté mon propre service, Velox Taxi, lui aussi en production : commande immédiate ou programmée avec un prix fixe calculé par le serveur, attribution automatique au chauffeur libre le plus proche, suivi sur la carte, courses enchaînées, notifications push, notation et bouton SOS. L'espace chauffeur couvre l'inscription, la validation des documents, les gains et le portefeuille. Un dashboard d'administration, utilisable sur ordinateur et sur mobile, permet de piloter les courses, la carte en temps réel, les chauffeurs, les paiements, la tarification et les réclamations, avec quatre rôles d'administration. Les règles métier sont appliquées côté serveur (PostgreSQL avec RLS et fonctions Edge Supabase). J'ai aussi ajouté la mise à jour obligatoire de l'application et les messages hors connexion. Les captures du dashboard utilisent des données fictives.",
     tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Edge Functions", "Google Maps", "Firebase Cloud Messaging"],
     techFilter: [],
     image: "/Velox/image1.webp",
     github: "#",
     demo: "https://veloxlivraison.com",
-    badge: "Projet d'équipe · Mobile",
-    features: ["Attribution automatique des courses", "Prix fixe calculé côté serveur", "Suivi du chauffeur sur carte", "Back-office temps réel", "Courses programmées", "Portefeuille chauffeur", "Notifications push", "Bouton SOS"],
-    screenshots: ["/Velox/image1.webp", "/Velox/image2.webp", "/Velox/image3.webp", "/Velox/image4.webp", "/Velox/image5.webp"],
+    stores: [
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.velox.livraison" },
+      { label: "App Store", url: "https://apps.apple.com/tn/app/velox-livraison/id6796027152" },
+    ],
+    badge: "En production · Mobile & web",
+    features: ["App mobile Android et iOS", "Dashboard web et mobile", "Attribution automatique des courses", "Suivi du chauffeur en direct", "Prix fixe calculé côté serveur", "Courses programmées", "Portefeuille chauffeur", "Notifications push", "Bouton SOS"],
+    screenshots: ["/Velox/image1.webp", "/Velox/image2.webp", "/Velox/image6.webp", "/Velox/image3.webp", "/Velox/image4.webp", "/Velox/image5.webp"],
   },
   {
     id: "dalistore",
@@ -337,6 +343,12 @@ const Projects = () => {
                         Voir le site
                       </a>
                     )}
+                    {p.stores?.map((s) => (
+                      <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
+                        <Smartphone />
+                        {s.label}
+                      </a>
+                    ))}
                     {hasGithub(p) && (
                       <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
                         <Github />
@@ -509,6 +521,12 @@ const Projects = () => {
                           Voir le site
                         </a>
                       )}
+                      {selected.stores?.map((s) => (
+                        <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-paper btn-sm">
+                          <Smartphone />
+                          {s.label}
+                        </a>
+                      ))}
                       {hasGithub(selected) && (
                         <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn btn-paper btn-sm">
                           <Github />

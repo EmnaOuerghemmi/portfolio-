@@ -6,16 +6,16 @@ anchor: "#projects"
 # Projets d'Emna
 
 ## Vue d'ensemble des projets
-Le portfolio met en avant cinq réalisations principales : PIQBIT (projet de fin d'études, plateforme de recrutement augmentée par l'IA), Les Rangs (plateforme de recrutement CHR en production, réalisée en freelance), Velox (application mobile de livraison et de taxi à Bizerte, en équipe), DaliStore (site e-commerce de montres et accessoires) et Dashy / AnalyseDashAI (analyse de données par plus de 20 agents IA). PIQBIT, Les Rangs et Dashy sont détaillés dans la partie Expérience. Les autres projets : Smart Notes AI, un assistant intelligent (chatbot RAG multimodal), un système de triage hospitalier intelligent, une plateforme e-commerce / de gestion commerciale, une plateforme Smart City en microservices et une application web Laravel. Plus de 7 projets intègrent de l'IA.
+Le portfolio met en avant cinq réalisations principales : PIQBIT (projet de fin d'études, plateforme de recrutement augmentée par l'IA), Les Rangs (plateforme de recrutement CHR en production, réalisée en freelance), Velox (application mobile de livraison et de taxi en production à Bizerte, avec le service Velox Taxi créé par Emna), DaliStore (site e-commerce de montres et accessoires) et Dashy / AnalyseDashAI (analyse de données par plus de 20 agents IA). PIQBIT, Les Rangs et Dashy sont détaillés dans la partie Expérience. Les autres projets : Smart Notes AI, un assistant intelligent (chatbot RAG multimodal), un système de triage hospitalier intelligent, une plateforme e-commerce / de gestion commerciale, une plateforme Smart City en microservices et une application web Laravel. Plus de 7 projets intègrent de l'IA.
 
 ## Velox — Super-app de livraison et module Velox Taxi (depuis novembre 2026)
-Projet d'équipe. Velox est une application Flutter (Android, iOS, web) de livraison à Bizerte : restaurants, courses, factures, pressing, colis et marché frais. La partie livraison a été développée principalement par une autre développeuse ; Emna a conçu et intégré Velox Taxi, le module de transport de personnes, ainsi que la mise à jour obligatoire de l'application et les messages hors connexion.
+Projet d'équipe, en production. Velox est une application mobile Flutter (Android et iOS, avec une version web) à Bizerte : restaurants, courses, factures, pressing, colis et marché frais. Emna a travaillé avec l'équipe Velox, qui a développé la partie livraison, et y a ajouté son propre service : Velox Taxi, le transport de personnes, de l'application client et chauffeur jusqu'au dashboard. Elle a aussi ajouté la mise à jour obligatoire de l'application et les messages hors connexion.
 - Velox Taxi côté client : commande immédiate ou programmée, prix fixe calculé par le serveur, suivi du chauffeur sur la carte, historique, notation et bouton SOS.
 - Velox Taxi côté chauffeur : inscription, validation des documents, propositions automatiques de courses, courses enchaînées, gains et portefeuille.
 - Attribution automatique au chauffeur libre le plus proche, avec élargissement du rayon de recherche.
-- Back-office web de Velox Taxi : courses, carte en temps réel, chauffeurs, clients, paiements, tarification, promotions et réclamations, avec quatre rôles d'administration.
+- Dashboard d'administration (back-office) de Velox Taxi, utilisable sur le web et sur mobile : courses, carte en temps réel, chauffeurs, clients, paiements, tarification, promotions et réclamations, avec quatre rôles d'administration.
 - Sécurité : règles métier côté serveur, Row Level Security PostgreSQL et fonctions Edge.
-État : la livraison est en ligne sur https://veloxlivraison.com ; le module taxi est en préparation de lancement.
+État : Velox et le service Velox Taxi sont en production. Site : https://veloxlivraison.com ; application Velox Livraison sur Google Play (https://play.google.com/store/apps/details?id=com.velox.livraison) et sur l'App Store (https://apps.apple.com/tn/app/velox-livraison/id6796027152).
 Technologies : Flutter, Dart, Supabase, PostgreSQL, Google Maps, Firebase Cloud Messaging. Le code n'est pas public.
 
 ## DaliStore — Site e-commerce de montres et accessoires (décembre 2026)

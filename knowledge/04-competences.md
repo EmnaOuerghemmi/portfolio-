@@ -12,7 +12,7 @@ Python, Java, JavaScript, TypeScript, Dart, SQL. Elle a aussi utilisé PHP (Lara
 Angular (Angular 19 sur PiQBIT, Angular 17 sur Dashy), React (dont React 18 sur Les Rangs), Next.js (DaliStore), Tailwind CSS, Vite, TypeScript.
 
 ## Mobile
-Flutter et Dart pour Android, iOS et web (Velox et son module Velox Taxi), Supabase, Google Maps, notifications push avec Firebase.
+Flutter et Dart pour Android, iOS et web (Velox et son service Velox Taxi, en production), Supabase, Google Maps, notifications push avec Firebase.
 
 ## Backend
 Spring Boot, Node.js / Express, NestJS avec Prisma (DaliStore), FastAPI, Flask, Django, API REST, WebSocket / Socket.IO, WebRTC / LiveKit pour la vidéo temps réel. Sécurité : JWT, OAuth (Google), 2FA TOTP, RBAC, bcrypt, Helmet, rate limiting, Spring Security.
