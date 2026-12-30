@@ -49,6 +49,34 @@ const projects: Project[] = [
     screenshots: ["/LesRangs/image 1.png", "/LesRangs/image 2.png", "/LesRangs/image 3.png", "/LesRangs/image 4.png", "/LesRangs/image 5.png"],
   },
   {
+    id: "velox",
+    title: "Velox",
+    description: "Super-app de livraison et de transport à Bizerte : restaurants, courses, colis, pressing, et le module Velox Taxi que j'ai conçu et intégré, de l'app client au back-office.",
+    longDescription: "Velox est une application Flutter (Android, iOS et web) de livraison à Bizerte, développée en équipe. J'y ai conçu et intégré Velox Taxi, le module de transport de personnes : commande immédiate ou programmée avec un prix fixe calculé par le serveur, attribution automatique au chauffeur libre le plus proche, suivi sur la carte, courses enchaînées, notifications push, notation et bouton SOS. L'espace chauffeur couvre l'inscription, la validation des documents, les gains et le portefeuille. Un back-office web permet de piloter les courses, la carte en temps réel, les chauffeurs, les paiements, la tarification et les réclamations, avec quatre rôles d'administration. Les règles métier sont appliquées côté serveur (PostgreSQL avec RLS et fonctions Edge Supabase). J'ai aussi ajouté la mise à jour obligatoire de l'application et les messages hors connexion. La livraison est en ligne ; le module taxi est en préparation de lancement. Les captures du back-office utilisent des données fictives.",
+    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Edge Functions", "Google Maps", "Firebase Cloud Messaging"],
+    techFilter: [],
+    image: "/Velox/image1.webp",
+    github: "#",
+    demo: "https://veloxlivraison.com",
+    badge: "Projet d'équipe · Mobile",
+    features: ["Attribution automatique des courses", "Prix fixe calculé côté serveur", "Suivi du chauffeur sur carte", "Back-office temps réel", "Courses programmées", "Portefeuille chauffeur", "Notifications push", "Bouton SOS"],
+    screenshots: ["/Velox/image1.webp", "/Velox/image2.webp", "/Velox/image3.webp", "/Velox/image4.webp", "/Velox/image5.webp"],
+  },
+  {
+    id: "dalistore",
+    title: "DaliStore",
+    description: "Boutique en ligne de montres et d'accessoires pour la Tunisie : catalogue, commande en invité, paiement à la livraison et back-office complet.",
+    longDescription: "DaliStore est un site e-commerce de montres, bijoux, lunettes et maroquinerie pour femme et homme, que j'ai réalisé de bout en bout : cahier des charges, architecture, développement, tests et mise en ligne. Le client filtre le catalogue, choisit une variante, commande avec ou sans compte, paie à la livraison et suit sa commande avec des notifications en direct. Il peut aussi gérer ses favoris, laisser un avis après achat et publier dans l'espace communauté. Le back-office gère produits, stock, commandes, clients, avis et paramètres. L'API recalcule toujours les prix et retire le stock dans une transaction : un double clic ne crée qu'une commande et un article épuisé ne peut pas être vendu. Le site est en ligne en version de démonstration.",
+    tags: ["Next.js", "React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Tailwind CSS", "Zustand", "Cloudinary", "Playwright", "Docker"],
+    techFilter: ["react", "nodejs"],
+    image: "/DaliStore/image1.webp",
+    github: "https://github.com/EmnaOuerghemmi/DaliMontre",
+    demo: "https://dali-montre.vercel.app",
+    badge: "E-commerce",
+    features: ["Paiement à la livraison", "Commande sans compte", "Stock garanti par transaction", "Back-office complet", "Filtres et variantes", "Notifications en direct", "Avis et communauté", "Tests de bout en bout"],
+    screenshots: ["/DaliStore/image1.webp", "/DaliStore/image2.webp", "/DaliStore/image3.webp", "/DaliStore/image4.webp", "/DaliStore/image5.webp"],
+  },
+  {
     id: "analyse-dash-ai",
     title: "AnalyseDashAI",
     description: "Plateforme collaborative exploitant 23+ agents IA pour transformer des données brutes en insights actionnables avec architecture hybride Cloud/On-Premise.",
@@ -173,7 +201,7 @@ const projects: Project[] = [
   },
 ];
 
-const FEATURED = 3;
+const FEATURED = 5;
 const pad = (n: number) => String(n).padStart(2, "0");
 const hasGithub = (p: Project) => p.github && p.github !== "#";
 

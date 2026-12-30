@@ -25,7 +25,7 @@ Elle a travaillé en autonomie complète sur une mission freelance (Les Rangs), 
 Emna est jeune diplômée (ingénieure ESPRIT, 2026). Son expérience pratique comprend un PFE de 6 mois (PiQBIT), une mission freelance d'environ 5 à 6 mois (Les Rangs, juillet – novembre 2026), deux stages d'été (Smart IT Partner en 2025, ESPRIT en 2024), Dashy (novembre 2025 – mars 2026) et plusieurs projets IA.
 
 ## Le code de ses projets est-il disponible ?
-Certains dépôts sont publics sur GitHub (github.com/emnaouerghemmi et les liens « Code » des projets du portfolio). Le code de PIQBIT et de Les Rangs n'est pas public, car ce sont des projets professionnels ; Les Rangs est consultable en ligne sur lesrangs.com.
+Certains dépôts sont publics sur GitHub (github.com/emnaouerghemmi et les liens « Code » des projets du portfolio). Le code de DaliStore est public (github.com/EmnaOuerghemmi/DaliMontre). Le code de PIQBIT, de Les Rangs et de Velox n'est pas public, car ce sont des projets professionnels ou d'équipe ; Les Rangs est consultable en ligne sur lesrangs.com et Velox sur veloxlivraison.com.
 
 ## Comment la contacter ?
 - E-mail : emna.ouerghemmi@esprit.tn

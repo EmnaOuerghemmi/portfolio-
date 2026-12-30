@@ -26,6 +26,7 @@ const ALIASES: Array<[RegExp, string]> = [
   [/\bles\s*rangs\b/gi, " lesrangs "],
   [/\banalyse\s*dash\s*ai\b/gi, " dashy "],
   [/\bpi\s*q\s*bit\b/gi, " piqbit "],
+  [/\b(dali\s*store|dali\s*montre|cousin\s*store)\b/gi, " dalistore "],
 ];
 
 /** Équivalences anglais → français pour la recherche lexicale (après racinisation). */
